@@ -3,70 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07111f">
-  <meta name="description" content="Documentación oficial de Neostellar: instalación, multijugador, actualizaciones y mods Java/JAR.">
-  <title>Neostellar · Documentación</title>
+  <meta name="theme-color" content="#07101f">
+  <meta name="description" content="Documentación de Neostellar para instalar, jugar online y crear mods Java/JAR.">
+  <title>Neostellar | Documentación</title>
   <style>
-    :root{color-scheme:dark;--bg:#050914;--panel:rgba(11,23,43,.78);--panel-strong:#0b172b;--line:rgba(139,182,255,.2);--cyan:#69e4ff;--blue:#a8b5ff;--text:#f3f7ff;--muted:#a6b4d0;--green:#77e2b0;--gold:#ffd27c}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:320px;color:var(--text);background:radial-gradient(circle at 12% -8%,rgba(119,133,255,.25),transparent 30rem),linear-gradient(155deg,#050914,#081124 55%,#0c1028);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:radial-gradient(circle,#fff 0 1px,transparent 1.5px),radial-gradient(circle,rgba(105,228,255,.6) 0 1px,transparent 1.5px);background-position:8% 18%,64% 42%;background-size:170px 170px,230px 230px}
-    a{color:var(--cyan)}.wrap{width:min(1040px,calc(100% - 36px));margin:auto}
-    header{position:sticky;top:0;z-index:2;border-bottom:1px solid rgba(255,255,255,.1);background:rgba(5,9,20,.86);backdrop-filter:blur(18px)}
-    .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}.brand{color:var(--text);font-weight:900;letter-spacing:.16em;text-decoration:none}.back{padding:8px 13px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:.86rem}
-    main{padding:68px 0 90px}.eyebrow{color:var(--cyan);font-size:.75rem;font-weight:850;letter-spacing:.18em;text-transform:uppercase}h1{max-width:780px;margin:16px 0 14px;font-size:clamp(2.6rem,7vw,5.6rem);line-height:.96;letter-spacing:-.07em}h2{margin:0 0 13px;font-size:clamp(1.7rem,3vw,2.4rem);letter-spacing:-.05em}h3{margin:0 0 8px;font-size:1.2rem}.lead{max-width:760px;color:var(--muted);font-size:1.08rem}
-    .toc{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0}.toc a{padding:8px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:.84rem}.toc a:hover{border-color:var(--cyan);background:rgba(105,228,255,.08)}
-    section{scroll-margin-top:94px;margin-top:74px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.card{padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:0 16px 42px rgba(0,0,0,.16)}.card p,.card li{color:var(--muted)}.card ul,.card ol{margin:10px 0 0;padding-left:22px}
-    .note{margin-top:18px;padding:15px 17px;border-left:3px solid var(--cyan);border-radius:10px;background:rgba(105,228,255,.08);color:var(--muted)}.note strong{color:var(--text)}code{color:#cbd5ff;font:.9em ui-monospace,SFMono-Regular,Consolas,monospace}pre{margin:14px 0 0;padding:16px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:#030812;color:#dce7ff;font-size:.82rem}
-    .ok{color:var(--green)}.warn{color:var(--gold)}footer{border-top:1px solid rgba(255,255,255,.1);padding:28px 0 42px;color:var(--muted);font-size:.86rem}
-    @media(max-width:700px){.grid{grid-template-columns:1fr}main{padding-top:48px}.nav{min-height:64px}}
+    :root{color-scheme:dark;--bg:#060b16;--surface:#0b1426;--surface-2:#101d34;--line:#203656;--line-strong:#315b82;--cyan:#63ddff;--text:#f3f7ff;--muted:#a7b6ce;--green:#72e1ad;--yellow:#ffd37e}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:320px;color:var(--text);background:var(--bg);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 86% 0%,rgba(69,129,255,.14),transparent 28rem)}
+    a{color:var(--cyan)}.wrap{width:min(1040px,calc(100% - 40px));margin:0 auto}header{position:sticky;top:0;z-index:5;border-bottom:1px solid rgba(255,255,255,.09);background:rgba(6,11,22,.94);backdrop-filter:blur(14px)}
+    .nav{display:flex;align-items:center;justify-content:space-between;min-height:70px;gap:20px}.brand{color:var(--text);font-weight:900;letter-spacing:.13em;text-decoration:none}.back{padding:7px 11px;border:1px solid var(--line);border-radius:9px;text-decoration:none;font-size:.85rem}
+    main{padding:55px 0 82px}.eyebrow{color:var(--cyan);font-size:.73rem;font-weight:850;letter-spacing:.15em;text-transform:uppercase}h1{max-width:780px;margin:14px 0;font-size:clamp(2.7rem,6vw,5rem);line-height:.96;letter-spacing:-.07em}h2{margin:0 0 12px;font-size:clamp(1.6rem,3vw,2.25rem);letter-spacing:-.05em}h3{margin:0 0 8px;font-size:1.1rem}.lead{max-width:760px;color:var(--muted);font-size:1.06rem}.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:25px}.toc a{padding:7px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:.8rem}.toc a:hover{border-color:var(--cyan)}
+    section{scroll-margin-top:90px;margin-top:68px}.section-head{margin-bottom:17px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.card{padding:21px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 14px 38px rgba(0,0,0,.2)}.card p,.card li{color:var(--muted)}.card ul,.card ol{margin:9px 0 0;padding-left:22px}.note{margin-top:16px;padding:13px 15px;border-left:3px solid var(--cyan);border-radius:8px;color:var(--muted);background:rgba(99,221,255,.07)}.note strong{color:var(--text)}code{color:#cbd5ff;font:.9em ui-monospace,SFMono-Regular,Consolas,monospace}pre{margin:13px 0;padding:15px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:#030812;color:#dce7ff;font-size:.82rem}.ok{color:var(--green)}.warn{color:var(--yellow)}
+    footer{border-top:1px solid rgba(255,255,255,.09);padding:27px 0 40px;color:var(--muted);font-size:.83rem}@media(max-width:680px){.wrap{width:min(100% - 28px,1040px)}.grid{grid-template-columns:1fr}main{padding-top:40px}}
   </style>
 </head>
 <body>
-  <header><div class="wrap nav"><a class="brand" href="./">NEOSTELLAR</a><a class="back" href="./">← Centro de descargas</a></div></header>
+  <header><div class="wrap nav"><a class="brand" href="./">NEOSTELLAR</a><a class="back" href="./">← Volver a descargas</a></div></header>
   <main class="wrap">
-    <div class="eyebrow">Guía oficial · Windows 2.1.48</div>
-    <h1>Documentación clara para despegar sin complicaciones.</h1>
-    <p class="lead">Instala Neostellar, comprueba la versión del servidor y crea mods Java/JAR con un runtime organizado, verificable y seguro.</p>
-    <nav class="toc" aria-label="Secciones de documentación"><a href="#inicio">Instalación</a><a href="#online">Multijugador</a><a href="#updates">Actualizaciones</a><a href="#mods">Mods Java/JAR</a><a href="#problemas">Problemas comunes</a></nav>
+    <div class="eyebrow">Documentación oficial · Windows 2.1.48</div>
+    <h1>Guía clara para instalar, jugar y crear mods.</h1>
+    <p class="lead">Consulta solo la información que necesitas: instalación, compatibilidad del servidor, actualizaciones e integración de mods Java/JAR.</p>
+    <nav class="toc" aria-label="Secciones"><a href="#instalacion">Instalación</a><a href="#online">Multijugador</a><a href="#actualizaciones">Actualizaciones</a><a href="#mods">Mods Java/JAR</a><a href="#problemas">Problemas</a></nav>
 
-    <section id="inicio"><div class="eyebrow">01 · Primeros pasos</div><h2>Instalar y abrir el juego</h2><div class="grid">
-      <article class="card"><h3>Windows</h3><ol><li>Descarga <a href="https://github.com/Tylerpro09/neostellar-releases/releases/tag/v2.1.48">Neostellar 2.1.48</a>.</li><li>Ejecuta <code>Neostellar-Setup-2.1.48-x64.exe</code> y elige la carpeta de instalación.</li><li>Abre Neostellar desde el acceso directo o el menú Inicio.</li></ol><p class="note"><strong>Integridad:</strong> el instalador no tiene firma PFX. Comprueba el SHA-256 publicado en la release antes de ejecutarlo.</p></article>
-      <article class="card"><h3>Linux x86_64</h3><ol><li>Descarga el paquete indicado en la página principal.</li><li>Extrae la carpeta en un directorio de tu usuario.</li><li>Ejecuta el binario incluido siguiendo el archivo de instrucciones.</li></ol><p class="note">Linux permanece en la línea 2.1.47 hasta publicar un paquete compatible con el runtime Java/JAR.</p></article>
+    <section id="instalacion"><div class="eyebrow">01 · Instalación</div><h2>Instala el cliente correcto</h2><div class="grid">
+      <article class="card"><h3>Windows 10/11 · 64 bits</h3><ol><li>Descarga <a href="https://github.com/Tylerpro09/neostellar-releases/releases/tag/v2.1.48">v2.1.48</a>.</li><li>Ejecuta <code>Neostellar-Setup-2.1.48-x64.exe</code>.</li><li>Abre el juego desde el acceso directo o el menú Inicio.</li></ol><p class="note"><strong>SHA-256:</strong> comprueba el valor mostrado en la tarjeta de Windows antes de ejecutar el instalador. La build no tiene certificado PFX.</p></article>
+      <article class="card"><h3>Linux · x86_64</h3><ol><li>Descarga el paquete Linux desde la página principal.</li><li>Extrae el contenido en una carpeta de tu usuario.</li><li>Lee las instrucciones incluidas y ejecuta el binario.</li></ol><p class="note">Linux sigue en <strong>v2.1.47</strong> hasta disponer de un paquete compatible con el runtime Java/JAR.</p></article>
     </div></section>
 
-    <section id="online"><div class="eyebrow">02 · Juego online</div><h2>Multijugador y modo global</h2><div class="card"><p>El cliente debe coincidir con la versión aceptada por el servidor. El modo global entra directamente al mundo compartido y no necesita una sala intermedia.</p><ul><li>Comprueba el estado del servidor antes de entrar.</li><li>Actualiza si el servidor rechaza tu versión.</li><li>Desactiva mods locales cuando uses el multijugador oficial.</li></ul><p class="note">Estado: <a href="https://neostellar-server.onrender.com/health">neostellar-server.onrender.com/health</a></p></div></section>
+    <section id="online"><div class="eyebrow">02 · Multijugador</div><h2>Compatibilidad con el servidor</h2><div class="card"><p>El servidor puede rechazar clientes con una versión incompatible. Antes de entrar, comprueba la versión que indica el servidor y usa el cliente correspondiente.</p><ul><li>El modo global entra directamente al mundo compartido.</li><li>Prueba sin mods locales si no puedes conectarte.</li><li>Consulta <a href="https://neostellar-server.onrender.com/health">el estado del servidor</a>.</li></ul><p class="note"><strong>Situación actual:</strong> Windows está en 2.1.48 y Linux en 2.1.47. No mezcles versiones sin comprobar la compatibilidad.</p></div></section>
 
-    <section id="updates"><div class="eyebrow">03 · Mantenimiento</div><h2>Actualizaciones verificables</h2><div class="grid">
-      <article class="card"><h3>Manifest único</h3><p>El sitio y el cliente consultan <a href="https://raw.githubusercontent.com/Tylerpro09/neostellar-releases/main/latest.json">latest.json</a>. El archivo indica versión, plataforma, URL, tamaño y SHA-256.</p></article>
-      <article class="card"><h3>Estado actual</h3><p><strong class="ok">Windows:</strong> 2.1.48. <strong class="warn">Linux:</strong> 2.1.47. <strong>Android:</strong> sin soporte oficial por problemas de compatibilidad y estabilidad.</p></article>
-    </div></section>
+    <section id="actualizaciones"><div class="eyebrow">03 · Actualizaciones</div><h2>Qué consulta el actualizador</h2><div class="grid"><article class="card"><h3>Manifest público</h3><p>El cliente consulta <a href="https://raw.githubusercontent.com/Tylerpro09/neostellar-releases/main/latest.json">latest.json</a>. Allí se publican versión, URL, tamaño y SHA-256 por plataforma.</p></article><article class="card"><h3>Release actual</h3><p><strong class="ok">Windows:</strong> 2.1.48. <strong class="warn">Linux:</strong> 2.1.47. Android no recibe actualizaciones oficiales.</p></article></div></section>
 
-    <section id="mods"><div class="eyebrow">04 · Creadores</div><h2>Mods Java/JAR</h2><div class="card">
-      <p>El runtime actual usa un único archivo <code>.jar</code> por mod. No uses Python ni scripts sueltos. Un mod debe incluir <code>manifest.json</code> en la raíz del JAR y una clase Java de entrada.</p>
-      <pre>{
+    <section id="mods"><div class="eyebrow">04 · Mods</div><h2>Un mod es un único archivo JAR</h2><div class="card"><p>El runtime usa Java y carga cada mod desde la carpeta <code>mods/</code>. El archivo JAR debe incluir <code>manifest.json</code> en la raíz y la clase Java indicada por <code>entry</code>.</p><pre>mi-primer-mod.jar
+├── manifest.json
+└── com/ejemplo/MiPrimerMod.class</pre><pre>{
   "id": "mi-primer-mod",
   "name": "Mi primer mod",
   "version": "1.0.0",
   "api_version": 2,
-  "author": "Tu nombre",
   "entry": "com.ejemplo.MiPrimerMod",
   "environment": "client",
   "depends": []
-}</pre>
-      <p>Estructura mínima:</p>
-      <pre>mi-primer-mod.jar
-├── manifest.json
-└── com/ejemplo/MiPrimerMod.class</pre>
-      <p>El ciclo de vida es <code>pre_init</code> → <code>register</code> → <code>post_init</code> → <code>init</code> → <code>update/draw</code> → <code>shutdown</code>. Los registros usan IDs namespaced como <code>mi-primer-mod:plasma_raider</code>.</p>
-      <p>El runtime admite registros de enemigos, drops, armas, habilidades, minijuegos, HUD, objetos y recetas; también eventos suscribibles y un canal de red privado del mod.</p>
-      <div class="note"><strong>Seguridad:</strong> los mods se ejecutan con límites de tiempo, cola y comandos por frame. No pueden leer credenciales, abrir procesos arbitrarios ni acceder a archivos privados. Un mod que falla se desactiva y queda registrado en <code>logs/</code>.</div>
-      <p>La guía técnica completa se distribuye junto al cliente en <code>mods/README.txt</code>.</p>
-    </div></section>
+}</pre><p>El ciclo de vida es <code>pre_init</code> → <code>register</code> → <code>post_init</code> → <code>init</code> → <code>update/draw</code> → <code>shutdown</code>.</p><p>La API admite registros de enemigos, drops, armas, habilidades, minijuegos, HUD, objetos y recetas. Los IDs se guardan con namespace, por ejemplo <code>mi-primer-mod:plasma_raider</code>.</p><p class="note"><strong>Seguridad:</strong> el runtime limita tiempo, comandos, entidades y red. No permite procesos arbitrarios, credenciales ni archivos privados. Los fallos se guardan en <code>logs/</code> y el mod problemático se desactiva.</p><p>Consulta <code>mods/README.txt</code> dentro del cliente para la referencia completa.</p></div></section>
 
-    <section id="problemas"><div class="eyebrow">05 · Ayuda</div><h2>Problemas comunes</h2><div class="grid">
-      <article class="card"><h3>No abre el juego</h3><p>Verifica que descargaste el instalador Windows correcto, comprueba el SHA-256 y revisa <code>logs/</code>. Si el error menciona Java, instala Java 17 o superior para ejecutar mods.</p></article>
-      <article class="card"><h3>No puedo entrar online</h3><p>Consulta la versión del servidor, prueba sin mods y revisa el estado de Render. No mezcles el cliente Windows 2.1.48 con un servidor que todavía exija otra versión.</p></article>
-    </div></section>
+    <section id="problemas"><div class="eyebrow">05 · Solución de problemas</div><h2>Si algo no funciona</h2><div class="grid"><article class="card"><h3>El juego no abre</h3><p>Comprueba que descargaste el archivo correcto, valida el SHA-256 y revisa la carpeta <code>logs/</code>. No ejecutes el instalador Linux en Windows.</p></article><article class="card"><h3>Un mod falla</h3><p>Confirma que el JAR tiene <code>manifest.json</code>, que la clase <code>entry</code> existe y que <code>api_version</code> es 2. Retira temporalmente el JAR y revisa los logs.</p></article></div></section>
   </main>
   <footer><div class="wrap">© 2026 Neostellar · Animix Software · <a href="https://github.com/Tylerpro09/neostellar-code">Código fuente</a> · <a href="https://discord.gg/SeQTdaxWmX">Discord</a></div></footer>
 </body>
