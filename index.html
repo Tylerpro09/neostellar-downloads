@@ -23,7 +23,7 @@
       --violet: #b98cff;
       --green: #77e2b0;
       --gold: #ffd27c;
-      --shadow: 0 24px 80px rgba(0, 0, 0, .34);
+      --shadow: 0 18px 50px rgba(0, 0, 0, .28);
     }
 
     * { box-sizing: border-box; }
@@ -44,7 +44,7 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      opacity: .36;
+      opacity: .24;
       background-image:
         radial-gradient(circle, rgba(255,255,255,.8) 0 1px, transparent 1.5px),
         radial-gradient(circle, rgba(105,228,255,.55) 0 1px, transparent 1.5px);
@@ -117,7 +117,7 @@
       min-height: 390px;
       overflow: hidden;
       border: 1px solid var(--line-bright);
-      border-radius: 34px;
+      border-radius: 26px;
       background:
         linear-gradient(145deg, rgba(118, 147, 255, .17), rgba(46, 225, 255, .025)),
         radial-gradient(circle at 54% 42%, rgba(105,228,255,.15), transparent 9rem),
@@ -165,7 +165,7 @@
     .hint { margin: 13px 0 0; color: var(--muted); font-size: .82rem; }
 
     .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-    .feature-card, .status-card, .faq { padding: 23px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); box-shadow: 0 16px 44px rgba(0,0,0,.16); }
+    .feature-card, .status-card, .faq { padding: 21px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); box-shadow: 0 16px 44px rgba(0,0,0,.16); }
     .feature-card { min-height: 180px; }
     .card-icon { font-size: 1.5rem; }
     .feature-card h3, .status-card h3 { margin: 13px 0 7px; }
@@ -240,7 +240,7 @@
   <main class="wrap">
     <section class="hero" aria-labelledby="hero-title">
       <div>
-        <div id="release-eyebrow" class="eyebrow">Centro de descargas · versión 2.1.47</div>
+        <div id="release-eyebrow" class="eyebrow">Centro de descargas · versión 2.1.48</div>
         <h1 id="hero-title">Tu próxima misión empieza en el <span class="gradient">espacio.</span></h1>
         <p class="lead">Descarga Neostellar para tu dispositivo y explora un shooter espacial 2D con modo global, multijugador, mods seguros y minijuegos no canónicos.</p>
         <div class="actions">
@@ -248,8 +248,8 @@
           <a id="release-link" class="button secondary" href="https://github.com/Tylerpro09/neostellar-releases/releases/tag/v2.1.47" rel="noopener">Ver cambios de v2.1.47</a>
         </div>
         <div class="meta" aria-label="Datos de la versión">
-          <span id="release-badge">v2.1.47 estable</span>
-          <span>Servidor actualizado</span>
+          <span id="release-badge">v2.1.48 estable</span>
+          <span>Manifiesto sincronizado</span>
           <span>Windows · Linux</span>
         </div>
       </div>
@@ -280,11 +280,11 @@
             <div class="platform-icon">▣</div>
             <h3>Windows</h3>
             <p>Windows 10/11 · 64 bits · instalador x64 con SHA-256 verificable.</p>
-            <span data-platform-version class="platform-version">v2.1.47 · recomendada</span>
-            <a data-download-link class="platform-tag" href="https://github.com/Tylerpro09/neostellar-releases/releases/download/v2.1.47/Neostellar-Setup-2.1.47-x64.exe">DESCARGAR .EXE ↗</a>
+            <span data-platform-version class="platform-version">v2.1.48 · recomendada</span>
+            <a data-download-link class="platform-tag" href="https://github.com/Tylerpro09/neostellar-releases/releases/download/v2.1.48/Neostellar-Setup-2.1.48-x64.exe">DESCARGAR .EXE ↗</a>
             <details class="checksum">
               <summary>Ver SHA-256</summary>
-              <code data-checksum>053CC78B9A8A20F858DB3DA829DDABFBE5087AB63B4C448C6D41BBC800608435</code>
+              <code data-checksum>452341BB07D6221860587F0892C3E8E0BB1EB8315EA7BC6C00645C7D7FC76EB5</code>
             </details>
           </article>
           <article class="platform-card" data-platform="linux">
@@ -356,13 +356,13 @@
         </article>
         <article class="feature-card">
           <div class="card-icon">🛰️</div>
-          <h3>Servidor alineado</h3>
-          <p>El multijugador exige la misma versión 2.1.47 para evitar incompatibilidades.</p>
+          <h3>Cliente y servidor claros</h3>
+          <p>Windows llega en 2.1.48; Linux y el servidor conservan 2.1.47 hasta su próxima actualización compatible.</p>
         </article>
         <article class="feature-card">
-          <div class="card-icon">🧩</div>
-          <h3>Mods más flexibles</h3>
-          <p>El runtime identifica el modo global y permite mapas sin frontera mediante <code>boundary=None</code>.</p>
+          <div class="card-icon">☕</div>
+          <h3>Runtime Java/JAR</h3>
+          <p>Mods con manifest, ciclo de vida, registros namespaced y límites de seguridad, sin Lua.</p>
         </article>
       </div>
     </section>
@@ -392,7 +392,7 @@
           <div class="status-line"><span class="status-dot online"></span><span>Release verificado</span></div>
           <h3>Integridad</h3>
           <p>Windows y Linux descargan directamente desde el release oficial de GitHub.</p>
-          <a href="https://github.com/Tylerpro09/neostellar-releases/releases/tag/v2.1.47" target="_blank" rel="noopener">Ver release ↗</a>
+          <a href="https://github.com/Tylerpro09/neostellar-releases/releases/tag/v2.1.48" target="_blank" rel="noopener">Ver release ↗</a>
         </article>
       </div>
     </section>
@@ -411,7 +411,7 @@
         </details>
         <details class="faq">
           <summary>¿Por qué el multijugador puede pedirme actualizar?</summary>
-          <p>El servidor solo acepta clientes compatibles con la versión actual. Instala v2.1.47 para entrar a partidas multijugador.</p>
+          <p>El servidor solo acepta clientes compatibles. Revisa la versión indicada en el estado del servidor antes de entrar a una partida.</p>
         </details>
         <details class="faq">
           <summary>¿Dónde consulto el código y las verificaciones?</summary>
@@ -424,20 +424,20 @@
   <footer>
     <div class="wrap footer-row">
       <span>© 2026 Neostellar · Animix Software</span>
-      <span><a href="docs.html">Documentación</a> · <a href="https://github.com/Tylerpro09/neostellar-releases/releases/tag/v2.1.47">Notas v2.1.47</a> · <a href="https://github.com/Tylerpro09/neostellar-releases">Repositorio</a></span>
+      <span><a href="docs.html">Documentación</a> · <a href="https://github.com/Tylerpro09/neostellar-releases/releases/tag/v2.1.48">Notas v2.1.48</a> · <a href="https://github.com/Tylerpro09/neostellar-releases">Repositorio</a></span>
     </div>
   </footer>
 
   <script>
     (() => {
       const MANIFEST_URL = "https://raw.githubusercontent.com/Tylerpro09/neostellar-releases/main/latest.json";
-      let liveVersion = "2.1.47";
+      let liveVersion = "2.1.48";
 
       const fallback = {
         windows: {
-          href: "https://github.com/Tylerpro09/neostellar-releases/releases/download/v2.1.47/Neostellar-Setup-2.1.47-x64.exe",
-          version: "2.1.47",
-          sha256: "053CC78B9A8A20F858DB3DA829DDABFBE5087AB63B4C448C6D41BBC800608435"
+          href: "https://github.com/Tylerpro09/neostellar-releases/releases/download/v2.1.48/Neostellar-Setup-2.1.48-x64.exe",
+          version: "2.1.48",
+          sha256: "452341BB07D6221860587F0892C3E8E0BB1EB8315EA7BC6C00645C7D7FC76EB5"
         },
         linux: {
           href: "https://github.com/Tylerpro09/neostellar-releases/releases/download/v2.1.47/Neostellar-linux-x86_64-2.1.47.tar.gz",
