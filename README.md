@@ -1,13 +1,19 @@
 # neostellar-downloads
 
-Página oficial de descarga de Neostellar para Windows x64, Linux x86_64 y Android.
+Página oficial de Neostellar para descargar el cliente y consultar la documentación.
 
-La página consume el manifest público de GitHub y se actualiza dinámicamente. La release actual del cliente Windows es **v2.1.48**.
+## Estado de plataformas
 
-- Windows: v2.1.48, runtime de mods Java/JAR.
-- Linux: v2.1.47, pendiente de paquete compatible con el runtime Java/JAR.
-- Android: sin soporte ni actualizaciones oficiales.
+| Plataforma | Versión | Estado |
+|---|---:|---|
+| Windows x64 | 2.1.48 | Disponible; runtime de mods Java/JAR |
+| Linux x86_64 | 2.1.47 | Disponible; paquete anterior estable |
+| Android | — | Sin soporte ni actualizaciones oficiales |
 
-La guía pública está disponible en [Documentación](docs.html) e incluye instalación, multijugador, actualizaciones, verificación SHA-256 y creación segura de mods Java/JAR.
+La página principal muestra la plataforma, versión, enlace, tamaño y SHA-256 de cada paquete. Los datos de descarga se sincronizan desde el manifest público:
 
-Manifest: [latest.json](https://raw.githubusercontent.com/Tylerpro09/neostellar-releases/main/latest.json)
+- [latest.json](https://raw.githubusercontent.com/Tylerpro09/neostellar-releases/main/latest.json)
+- [Releases](https://github.com/Tylerpro09/neostellar-releases/releases)
+- [Documentación](docs.html)
+
+La documentación explica la instalación, el multijugador, la verificación de archivos y el runtime de mods Java/JAR.
