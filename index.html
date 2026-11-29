@@ -3,556 +3,197 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07111f">
-  <meta name="description" content="Descarga oficial de Neostellar para Windows y Linux.">
-  <title>Neostellar · Centro de descargas</title>
+  <meta name="theme-color" content="#07101f">
+  <meta name="description" content="Descarga oficial de Neostellar para Windows y Linux. Consulta versiones, servidor y documentación.">
+  <title>Neostellar | Descargas oficiales</title>
   <style>
-    :root {
-      color-scheme: dark;
-      --bg: #050914;
-      --bg-soft: #091225;
-      --panel: rgba(11, 23, 43, .72);
-      --panel-strong: rgba(15, 31, 58, .92);
-      --line: rgba(139, 182, 255, .17);
-      --line-bright: rgba(97, 222, 255, .52);
-      --text: #f3f7ff;
-      --muted: #9caccc;
-      --muted-strong: #c4d1ed;
-      --cyan: #69e4ff;
-      --blue: #91aaff;
-      --violet: #b98cff;
-      --green: #77e2b0;
-      --gold: #ffd27c;
-      --shadow: 0 18px 50px rgba(0, 0, 0, .28);
+    :root{
+      color-scheme:dark;
+      --bg:#060b16;--surface:#0b1426;--surface-2:#101d34;--surface-3:#142541;
+      --line:#203656;--line-strong:#315b82;--text:#f3f7ff;--muted:#a7b6ce;
+      --cyan:#63ddff;--blue:#91a8ff;--green:#72e1ad;--yellow:#ffd37e;--red:#ff9ba8;
+      --radius:16px;--shadow:0 16px 44px rgba(0,0,0,.25);
     }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      min-width: 320px;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 12% -8%, rgba(119, 133, 255, .28), transparent 30rem),
-        radial-gradient(circle at 92% 6%, rgba(60, 224, 255, .15), transparent 28rem),
-        linear-gradient(155deg, #050914 0%, #081124 52%, #0c1028 100%);
-      font: 16px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: .24;
-      background-image:
-        radial-gradient(circle, rgba(255,255,255,.8) 0 1px, transparent 1.5px),
-        radial-gradient(circle, rgba(105,228,255,.55) 0 1px, transparent 1.5px);
-      background-position: 8% 18%, 64% 42%;
-      background-size: 170px 170px, 230px 230px;
-      mask-image: linear-gradient(to bottom, black, transparent 85%);
-    }
-
-    a { color: inherit; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    .wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
-    .skip-link { position: absolute; left: -9999px; }
-    .skip-link:focus { left: 16px; top: 12px; z-index: 20; padding: 10px 14px; border-radius: 10px; background: var(--cyan); color: #06101e; }
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      border-bottom: 1px solid rgba(255,255,255,.09);
-      background: rgba(5, 9, 20, .78);
-      backdrop-filter: blur(18px);
-    }
-
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; }
-    .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 900; letter-spacing: .16em; text-decoration: none; }
-    .brand-mark {
-      display: grid;
-      place-items: center;
-      width: 38px;
-      height: 38px;
-      border: 1px solid rgba(255,255,255,.35);
-      border-radius: 13px;
-      color: #07111e;
-      background: linear-gradient(135deg, var(--blue), var(--cyan));
-      box-shadow: 0 0 28px rgba(105, 228, 255, .42);
-    }
-    .nav-links { display: flex; align-items: center; gap: 22px; }
-    .nav-links a { color: var(--muted-strong); font-size: .9rem; text-decoration: none; }
-    .nav-links a:hover { color: var(--cyan); }
-    .nav-github { padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; }
-
-    main { position: relative; padding: 76px 0 90px; }
-    .hero { display: grid; grid-template-columns: 1.04fr .96fr; align-items: center; gap: 60px; }
-    .eyebrow { color: var(--cyan); font-size: .74rem; font-weight: 850; letter-spacing: .2em; text-transform: uppercase; }
-    h1 { max-width: 700px; margin: 18px 0 20px; font-size: clamp(3.1rem, 7vw, 6.6rem); line-height: .92; letter-spacing: -.08em; }
-    .gradient { color: transparent; background: linear-gradient(110deg, #fff 8%, #b8c4ff 52%, var(--cyan)); background-clip: text; -webkit-background-clip: text; }
-    .lead { max-width: 610px; margin: 0; color: var(--muted); font-size: 1.08rem; line-height: 1.75; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 19px; }
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 50px;
-      padding: 0 18px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      font-weight: 850;
-      text-decoration: none;
-      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
-    }
-    .button:hover { transform: translateY(-2px); border-color: var(--line-bright); }
-    .button:focus-visible, .nav-links a:focus-visible, summary:focus-visible { outline: 3px solid rgba(105,228,255,.55); outline-offset: 4px; }
-    .primary { color: #06101e; background: linear-gradient(110deg, #a8b5ff, var(--cyan)); box-shadow: 0 14px 34px rgba(76, 188, 255, .22); }
-    .secondary { background: rgba(255,255,255,.045); }
-    .meta { display: flex; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: .8rem; }
-    .meta span { padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.035); }
-
-    .hero-art {
-      position: relative;
-      min-height: 390px;
-      overflow: hidden;
-      border: 1px solid var(--line-bright);
-      border-radius: 26px;
-      background:
-        linear-gradient(145deg, rgba(118, 147, 255, .17), rgba(46, 225, 255, .025)),
-        radial-gradient(circle at 54% 42%, rgba(105,228,255,.15), transparent 9rem),
-        #081126;
-      box-shadow: var(--shadow), inset 0 0 80px rgba(105, 228, 255, .05);
-    }
-    .hero-art::before, .hero-art::after {
-      content: "";
-      position: absolute;
-      border: 1px solid rgba(145,170,255,.27);
-      border-radius: 50%;
-      transform: rotate(-24deg) skewX(-8deg);
-    }
-    .hero-art::before { width: 285px; height: 190px; left: 13%; top: 18%; }
-    .hero-art::after { width: 390px; height: 260px; left: 2%; top: 8%; opacity: .42; }
-    .art-grid { position: absolute; inset: 0; opacity: .34; background: linear-gradient(rgba(105,228,255,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(105,228,255,.12) 1px, transparent 1px); background-size: 42px 42px; mask-image: linear-gradient(135deg, transparent 10%, black 50%, transparent 90%); }
-    .art-label { position: absolute; top: 23px; left: 25px; color: var(--muted-strong); font-size: .7rem; letter-spacing: .16em; }
-    .art-label b { color: var(--cyan); }
-    .ship { position: absolute; left: 50%; top: 48%; z-index: 2; width: 0; height: 0; border-left: 23px solid transparent; border-right: 23px solid transparent; border-bottom: 76px solid #67dfff; filter: drop-shadow(0 0 12px #67e4ff); transform: translate(-50%, -50%) rotate(25deg); }
-    .ship::before { content: ""; position: absolute; left: -13px; top: 25px; width: 26px; height: 34px; border-radius: 50%; background: linear-gradient(#d9fbff, #238ec5); }
-    .ship::after { content: ""; position: absolute; left: -9px; top: 70px; width: 18px; height: 44px; border-radius: 50%; background: linear-gradient(#7fddff, transparent); }
-    .art-readout { position: absolute; right: 22px; bottom: 21px; display: grid; gap: 7px; width: 145px; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: rgba(3, 9, 21, .65); }
-    .art-readout span { display: flex; justify-content: space-between; color: var(--muted); font-size: .69rem; }
-    .art-readout b { color: var(--cyan); font-weight: 800; }
-
-    .section { margin-top: 92px; scroll-margin-top: 100px; }
-    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
-    .section-heading h2 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.35rem); letter-spacing: -.05em; }
-    .section-heading p { max-width: 500px; margin: 0; color: var(--muted); font-size: .92rem; }
-    .download-panel { padding: 22px; border: 1px solid rgba(105,228,255,.28); border-radius: 26px; background: linear-gradient(145deg, rgba(21, 43, 77, .88), rgba(11, 23, 43, .78)); box-shadow: var(--shadow); }
-    .device-banner { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px; padding: 7px 12px; border: 1px solid rgba(105,228,255,.35); border-radius: 999px; color: var(--cyan); font-size: .8rem; font-weight: 850; }
-    .device-banner::before { content: "✦"; }
-    .platforms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .platform-card { display: flex; flex-direction: column; min-height: 270px; padding: 21px; border: 1px solid var(--line); border-radius: 20px; background: rgba(255,255,255,.035); transition: transform .2s ease, border-color .2s ease, background .2s ease; }
-    .platform-card:hover, .platform-card.recommended { transform: translateY(-4px); border-color: var(--line-bright); background: rgba(105,228,255,.07); }
-    .platform-card.recommended { box-shadow: 0 14px 36px rgba(44, 200, 255, .13); }
-    .platform-card h3 { margin: 7px 0 3px; font-size: 1.25rem; }
-    .platform-card p { min-height: 54px; margin: 0; color: var(--muted); font-size: .88rem; }
-    .platform-icon { color: var(--cyan); font-size: 1.55rem; }
-    .platform-version { display: inline-flex; align-self: flex-start; margin: 14px 0 12px; padding: 4px 8px; border-radius: 7px; color: var(--muted-strong); background: rgba(255,255,255,.06); font-size: .73rem; font-weight: 800; }
-    .platform-tag { display: inline-flex; justify-content: center; align-items: center; min-height: 42px; margin-top: auto; border-radius: 11px; color: #07101d; background: linear-gradient(110deg, #a8b5ff, var(--cyan)); font-size: .77rem; font-weight: 900; letter-spacing: .05em; }
-    .platform-tag-disabled { width: 100%; border: 0; color: var(--muted-strong); background: rgba(255,255,255,.08); cursor: pointer; font: inherit; opacity: .82; }\n    .checksum { margin-top: 12px; }
-    .checksum summary { cursor: pointer; color: var(--muted-strong); font-size: .72rem; }
-    .checksum code { display: block; margin-top: 7px; color: #aebfff; font-size: .65rem; overflow-wrap: anywhere; }
-    .hint { margin: 13px 0 0; color: var(--muted); font-size: .82rem; }
-
-    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-    .feature-card, .status-card, .faq { padding: 21px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); box-shadow: 0 16px 44px rgba(0,0,0,.16); }
-    .feature-card { min-height: 180px; }
-    .card-icon { font-size: 1.5rem; }
-    .feature-card h3, .status-card h3 { margin: 13px 0 7px; }
-    .feature-card p, .status-card p { margin: 0; color: var(--muted); font-size: .9rem; }
-    .feature-card a { display: inline-flex; margin-top: 15px; color: var(--cyan); font-size: .82rem; font-weight: 800; text-decoration: none; }
-    .feature-card a:hover { text-decoration: underline; }
-    .status-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-    .status-card { min-height: 144px; }
-    .status-line { display: flex; align-items: center; gap: 8px; color: var(--muted-strong); font-size: .82rem; }
-    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px currentColor; }
-    .status-dot.online { color: var(--green); background: var(--green); }
-    .status-dot.offline { color: #ff8b9a; background: #ff8b9a; }
-    .status-card a { color: var(--cyan); font-size: .82rem; }
-
-    .faq-list { display: grid; gap: 10px; }
-    .faq { padding: 0; }
-    .faq summary { display: flex; justify-content: space-between; gap: 18px; padding: 19px 22px; cursor: pointer; font-weight: 800; list-style: none; }
-    .faq summary::-webkit-details-marker { display: none; }
-    .faq summary::after { content: "+"; color: var(--cyan); font-size: 1.3rem; line-height: 1; }
-    .faq[open] summary::after { content: "−"; }
-    .faq p { margin: -5px 22px 20px; color: var(--muted); font-size: .9rem; }
-
-    footer { border-top: 1px solid rgba(255,255,255,.1); padding: 31px 0 44px; color: var(--muted); font-size: .83rem; }
-    footer .footer-row { display: flex; justify-content: space-between; gap: 18px; }
-    footer a { color: var(--muted-strong); text-decoration: none; }
-    footer a:hover { color: var(--cyan); }
-
-    @media (max-width: 850px) {
-      .hero { grid-template-columns: 1fr; gap: 34px; }
-      .hero-art { min-height: 320px; }
-      .platforms, .feature-grid, .status-grid { grid-template-columns: 1fr; }
-      .platform-card { min-height: auto; }
-      .section-heading { align-items: start; flex-direction: column; }
-    }
-    @media (max-width: 600px) {
-      .wrap { width: min(100% - 28px, 1160px); }
-      .nav { min-height: 66px; }
-      .nav-links a:not(.nav-github) { display: none; }
-      main { padding-top: 52px; }
-      h1 { font-size: clamp(2.8rem, 16vw, 4.7rem); }
-      .lead { font-size: 1rem; }
-      .hero-art { min-height: 270px; border-radius: 25px; }
-      .art-readout { right: 14px; bottom: 14px; }
-      .section { margin-top: 67px; }
-      .download-panel { padding: 14px; }
-      footer .footer-row { align-items: start; flex-direction: column; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-width:320px;color:var(--text);background:var(--bg);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 85% 0%,rgba(69,129,255,.16),transparent 30rem),radial-gradient(circle at 10% 25%,rgba(39,206,255,.08),transparent 25rem)}
+    a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:0 auto}
+    .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:12px;z-index:20;padding:10px 14px;border-radius:8px;background:var(--cyan);color:#06101e}
+    header{position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(255,255,255,.09);background:rgba(6,11,22,.94);backdrop-filter:blur(14px)}
+    .nav{display:flex;align-items:center;justify-content:space-between;min-height:70px;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;color:var(--text);font-weight:900;letter-spacing:.13em;text-decoration:none}
+    .brand-mark{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--cyan);border-radius:10px;color:#06101e;background:linear-gradient(135deg,var(--blue),var(--cyan));font-weight:950}
+    .nav-links{display:flex;align-items:center;gap:20px}.nav-links a{color:var(--muted);font-size:.9rem;text-decoration:none}.nav-links a:hover{color:var(--cyan)}
+    .nav-link{padding:7px 11px;border:1px solid var(--line);border-radius:9px}
+    main{padding:54px 0 86px}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:stretch}
+    .eyebrow{color:var(--cyan);font-size:.73rem;font-weight:850;letter-spacing:.15em;text-transform:uppercase}
+    h1{max-width:720px;margin:14px 0 16px;font-size:clamp(2.9rem,6vw,5.5rem);line-height:.96;letter-spacing:-.07em}
+    h2{margin:0;font-size:clamp(1.65rem,3vw,2.3rem);letter-spacing:-.05em}h3{margin:0 0 7px;font-size:1.12rem}
+    .lead{max-width:680px;margin:0;color:var(--muted);font-size:1.07rem}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 18px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border:1px solid var(--line-strong);border-radius:10px;font-weight:850;text-decoration:none}
+    .button:hover{border-color:var(--cyan);transform:translateY(-1px)}.primary{color:#06101e;background:var(--cyan);border-color:var(--cyan)}.secondary{background:var(--surface)}
+    .hero-meta{display:flex;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:.82rem}.hero-meta span{padding:5px 9px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.025)}
+    .hero-panel{display:flex;flex-direction:column;justify-content:space-between;min-height:300px;padding:22px;border:1px solid var(--line-strong);border-radius:var(--radius);background:linear-gradient(145deg,var(--surface-2),var(--surface));box-shadow:var(--shadow)}
+    .visual{position:relative;display:grid;place-items:center;min-height:150px;margin:17px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:linear-gradient(145deg,#0c2139,#08101e)}
+    .visual:before{content:"";position:absolute;inset:0;opacity:.42;background:linear-gradient(rgba(99,221,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(99,221,255,.12) 1px,transparent 1px);background-size:32px 32px;transform:perspective(260px) rotateX(52deg) scale(1.35);transform-origin:center bottom}
+    .ship{position:relative;z-index:1;width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-bottom:58px solid var(--cyan);filter:drop-shadow(0 0 13px var(--cyan));transform:rotate(25deg)}
+    .ship:after{content:"";position:absolute;left:-7px;top:52px;width:14px;height:36px;border-radius:50%;background:linear-gradient(var(--cyan),transparent)}
+    .panel-title{display:flex;align-items:center;justify-content:space-between;gap:10px}.panel-title strong{font-size:1.12rem}.status-pill{padding:5px 9px;border:1px solid rgba(114,225,173,.36);border-radius:999px;color:var(--green);font-size:.72rem;font-weight:800}
+    .panel-list{display:grid;gap:8px}.panel-row{display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:.86rem}.panel-row b{color:var(--text)}
+    .section{margin-top:76px;scroll-margin-top:92px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:18px}.section-head p{max-width:510px;margin:0;color:var(--muted);font-size:.92rem}
+    .download-grid,.feature-grid,.status-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .card{padding:21px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow)}
+    .card:hover{border-color:var(--line-strong)}.download-card{display:flex;flex-direction:column;min-height:315px}.download-card.recommended{border-color:var(--cyan);box-shadow:0 0 0 1px rgba(99,221,255,.12),var(--shadow)}
+    .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.platform-icon{font-size:1.5rem;color:var(--cyan)}
+    .state{padding:4px 8px;border-radius:7px;color:var(--green);background:rgba(114,225,173,.1);font-size:.7rem;font-weight:850}.state.warn{color:var(--yellow);background:rgba(255,211,126,.1)}.state.off{color:var(--red);background:rgba(255,155,168,.1)}
+    .card p{margin:0;color:var(--muted);font-size:.9rem}.version{display:inline-flex;align-self:flex-start;margin:15px 0 13px;padding:5px 8px;border-radius:7px;color:var(--text);background:var(--surface-3);font-size:.76rem;font-weight:850}
+    .download-link{display:flex;align-items:center;justify-content:center;min-height:42px;margin-top:auto;border-radius:9px;color:#06101e;background:var(--cyan);font-size:.78rem;font-weight:900;text-decoration:none}.download-link:hover{background:#9beaff}
+    .download-link.disabled{color:var(--muted);background:#17243a;cursor:pointer}.checksum{margin-top:13px}.checksum summary{cursor:pointer;color:var(--muted);font-size:.74rem}.checksum code{display:block;margin-top:7px;color:#bccbff;font:.66rem ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+    .notice{margin-top:14px;padding:13px 15px;border-left:3px solid var(--cyan);border-radius:9px;color:var(--muted);background:rgba(99,221,255,.07);font-size:.86rem}.notice strong{color:var(--text)}
+    .feature-card{min-height:172px}.feature-icon{margin-bottom:10px;font-size:1.45rem}.feature-card p{font-size:.9rem}
+    .status-card{min-height:155px}.status-line{display:flex;align-items:center;gap:8px;margin-bottom:12px;color:var(--muted);font-size:.82rem}.dot{width:9px;height:9px;border-radius:50%;background:var(--yellow);box-shadow:0 0 10px currentColor}.dot.online{color:var(--green);background:var(--green)}.dot.offline{color:var(--red);background:var(--red)}.status-card a{display:inline-block;margin-top:14px;color:var(--cyan);font-size:.82rem}
+    .faq-list{display:grid;gap:9px}.faq{padding:0}.faq summary{display:flex;justify-content:space-between;gap:15px;padding:17px 20px;cursor:pointer;font-weight:800;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";color:var(--cyan);font-size:1.25rem}.faq[open] summary:after{content:"−"}.faq p{margin:-2px 20px 18px;color:var(--muted);font-size:.9rem}
+    footer{border-top:1px solid rgba(255,255,255,.09);padding:28px 0 40px;color:var(--muted);font-size:.83rem}footer .footer-row{display:flex;justify-content:space-between;gap:15px}footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--cyan)}
+    @media(max-width:850px){.hero{grid-template-columns:1fr}.download-grid,.feature-grid,.status-grid{grid-template-columns:1fr 1fr}.hero-panel{min-height:250px}}
+    @media(max-width:600px){.wrap{width:min(100% - 28px,1120px)}.nav-links a:not(.nav-link){display:none}main{padding-top:40px}.download-grid,.feature-grid,.status-grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.hero-panel{min-height:230px}footer .footer-row{align-items:start;flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important}}
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#downloads">Saltar a descargas</a>
-  <header class="site-header">
-    <div class="wrap nav">
-      <a class="brand" href="./" aria-label="Neostellar, inicio">
-        <span class="brand-mark">N</span>
-        <span>NEOSTELLAR</span>
-      </a>
-      <nav class="nav-links" aria-label="Navegación principal">
-        <a href="#downloads">Descargas</a>
-        <a href="#whats-new">Novedades</a>
-        <a href="docs.html">Documentación</a>
-        <a href="#status">Estado</a>
-        <a class="nav-github" href="https://github.com/Tylerpro09/neostellar-releases/releases" rel="noopener">GitHub ↗</a>
-      </nav>
-    </div>
-  </header>
+  <a class="skip" href="#downloads">Ir directamente a descargas</a>
+  <header><div class="wrap nav">
+    <a class="brand" href="./" aria-label="Neostellar, página principal"><span class="brand-mark">N</span><span>NEOSTELLAR</span></a>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#downloads">Descargas</a><a href="#changes">Cambios</a><a href="docs.html">Documentación</a><a href="#status">Estado</a>
+      <a class="nav-link" href="https://github.com/Tylerpro09/neostellar-releases/releases" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div></header>
 
   <main class="wrap">
     <section class="hero" aria-labelledby="hero-title">
       <div>
-        <div id="release-eyebrow" class="eyebrow">Centro de descargas · versión 2.1.48</div>
-        <h1 id="hero-title">Tu próxima misión empieza en el <span class="gradient">espacio.</span></h1>
-        <p class="lead">Descarga Neostellar para tu dispositivo y explora un shooter espacial 2D con modo global, multijugador, mods seguros y minijuegos no canónicos.</p>
-        <div class="actions">
-          <a id="primary-download" class="button primary" href="#downloads">Elegir descarga</a>
-          <a id="release-link" class="button secondary" href="https://github.com/Tylerpro09/neostellar-releases/releases/tag/v2.1.47" rel="noopener">Ver cambios de v2.1.47</a>
+        <div id="release-eyebrow" class="eyebrow">Versión disponible · Windows 2.1.48</div>
+        <h1 id="hero-title">Descarga Neostellar.</h1>
+        <p class="lead">Shooter espacial 2D para Windows y Linux. Aquí puedes elegir el instalador correcto, comprobar su integridad y consultar el estado del multijugador.</p>
+        <div class="hero-actions">
+          <a id="primary-download" class="button primary" href="#downloads">Ver descargas</a>
+          <a class="button secondary" href="docs.html">Leer documentación</a>
         </div>
-        <div class="meta" aria-label="Datos de la versión">
-          <span id="release-badge">v2.1.48 estable</span>
-          <span>Manifiesto sincronizado</span>
-          <span>Windows · Linux</span>
-        </div>
+        <div class="hero-meta" aria-label="Resumen de compatibilidad"><span id="release-badge">Windows 2.1.48</span><span>Linux 2.1.47</span><span>Android sin soporte</span></div>
       </div>
-      <div class="hero-art" aria-label="Panel visual de Neostellar">
-        <div class="art-grid"></div>
-        <div class="art-label"><b>NEOSTELLAR</b> / FLIGHT DECK</div>
-        <div class="ship" aria-hidden="true"></div>
-        <div class="art-readout" aria-label="Lecturas de misión">
-          <span>SECTOR <b>GLOBAL</b></span>
-          <span>MAPA <b>∞</b></span>
-          <span>ESTADO <b>READY</b></span>
+      <aside class="hero-panel" aria-label="Resumen del producto">
+        <div class="panel-title"><strong>Neostellar 2D</strong><span class="status-pill">Listo para instalar</span></div>
+        <div class="visual" aria-hidden="true"><div class="ship"></div></div>
+        <div class="panel-list">
+          <div class="panel-row"><span>Plataforma principal</span><b>Windows x64</b></div>
+          <div class="panel-row"><span>Runtime de mods</span><b>Java / JAR</b></div>
+          <div class="panel-row"><span>Multijugador</span><b id="multiplayer-summary">Comprobando…</b></div>
         </div>
-      </div>
+      </aside>
     </section>
 
     <section id="downloads" class="section" aria-labelledby="downloads-title">
-      <div class="section-heading">
-        <div>
-          <div class="eyebrow">Instaladores oficiales</div>
-          <h2 id="downloads-title">Descarga tu versión</h2>
-        </div>
-        <p>El botón principal se adapta automáticamente a tu sistema. Elige Windows o Linux para descargar el cliente compatible.</p>
+      <div class="section-head"><div><div class="eyebrow">Instaladores oficiales</div><h2 id="downloads-title">Elige tu plataforma</h2></div><p>Descarga únicamente el archivo de tu sistema. Cada paquete incluye versión, tamaño y SHA-256 verificables.</p></div>
+      <div class="download-grid">
+        <article id="windows" class="card download-card" data-platform="windows">
+          <div class="card-top"><span class="platform-icon">▣</span><span class="state">Disponible</span></div><h3>Windows 10/11 · 64 bits</h3><p>Instalador oficial para la versión principal del cliente.</p>
+          <span class="version" data-version>v2.1.48 · recomendado</span><a data-download class="download-link" href="https://github.com/Tylerpro09/neostellar-releases/releases/download/v2.1.48/Neostellar-Setup-2.1.48-x64.exe">Descargar instalador .EXE ↗</a>
+          <details class="checksum"><summary>Mostrar SHA-256</summary><code data-sha>452341BB07D6221860587F0892C3E8E0BB1EB8315EA7BC6C00645C7D7FC76EB5</code></details>
+        </article>
+        <article id="linux" class="card download-card" data-platform="linux">
+          <div class="card-top"><span class="platform-icon">◈</span><span class="state">Disponible</span></div><h3>Linux · x86_64</h3><p>Paquete comprimido con instrucciones de instalación.</p>
+          <span class="version" data-version>v2.1.47 · estable</span><a data-download class="download-link" href="https://github.com/Tylerpro09/neostellar-releases/releases/download/v2.1.47/Neostellar-linux-x86_64-2.1.47.tar.gz">Descargar paquete .TAR.GZ ↗</a>
+          <details class="checksum"><summary>Mostrar SHA-256</summary><code data-sha>69040F17002230417D2C1FC5934EDEAA8781F75378C8AE80E26E412627653E23</code></details>
+        </article>
+        <article id="android" class="card download-card" data-platform="android">
+          <div class="card-top"><span class="platform-icon">◇</span><span class="state off">Sin soporte</span></div><h3>Android</h3><p>La edición Android terminó su soporte por problemas de compatibilidad y estabilidad.</p>
+          <span class="version">No hay APK oficial</span><button id="android-support" class="download-link disabled" type="button">Ver motivo</button>
+          <details class="checksum"><summary>Estado</summary><code>Las actualizaciones Android están desactivadas.</code></details>
+        </article>
       </div>
-      <div class="download-panel">
-        <div id="device-banner" class="device-banner" role="status" aria-live="polite">Detectando tu dispositivo…</div>
-        <div class="platforms">
-          <article class="platform-card" data-platform="windows">
-            <div class="platform-icon">▣</div>
-            <h3>Windows</h3>
-            <p>Windows 10/11 · 64 bits · instalador x64 con SHA-256 verificable.</p>
-            <span data-platform-version class="platform-version">v2.1.48 · recomendada</span>
-            <a data-download-link class="platform-tag" href="https://github.com/Tylerpro09/neostellar-releases/releases/download/v2.1.48/Neostellar-Setup-2.1.48-x64.exe">DESCARGAR .EXE ↗</a>
-            <details class="checksum">
-              <summary>Ver SHA-256</summary>
-              <code data-checksum>452341BB07D6221860587F0892C3E8E0BB1EB8315EA7BC6C00645C7D7FC76EB5</code>
-            </details>
-          </article>
-          <article class="platform-card" data-platform="linux">
-            <div class="platform-icon">◈</div>
-            <h3>Linux</h3>
-            <p>x86_64 · paquete con instrucciones incluidas.</p>
-            <span data-platform-version class="platform-version">v2.1.47 · actualizado</span>
-            <a data-download-link class="platform-tag" href="https://github.com/Tylerpro09/neostellar-releases/releases/download/v2.1.47/Neostellar-linux-x86_64-2.1.47.tar.gz">DESCARGAR .TAR.GZ ↗</a>
-            <details class="checksum">
-              <summary>Ver SHA-256</summary>
-              <code data-checksum>1E60B487828A907A3BCC3B484627FFD126B29CF3A8C0DF7761C6C6A36D437842</code>
-            </details>
-          </article>
-          <article class="platform-card" data-platform="android" aria-labelledby="android-support-title">
-            <div class="platform-icon">◇</div>
-            <h3 id="android-support-title">Android</h3>
-            <p>La edición Android ya no recibe soporte, actualizaciones ni descargas oficiales.</p>
-            <span data-platform-version class="platform-version">v2.1.42 · soporte finalizado</span>
-            <button id="android-support-button" type="button" class="platform-tag platform-tag-disabled" aria-label="Android: fin de soporte">FIN DE SOPORTE</button>
-          </article>
-        </div>
-        <p class="hint">Android: fin de soporte. El botón se mantiene como aviso informativo y no ofrece ninguna descarga.</p>
-      </div>
+      <div class="notice"><strong>Importante:</strong> Windows 2.1.48 es el cliente principal. Linux continúa en 2.1.47 hasta publicar un paquete Linux compatible con el runtime Java/JAR.</div>
     </section>
 
-    <section id="documentation" class="section" aria-labelledby="documentation-title">
-      <div class="section-heading">
-        <div>
-          <div class="eyebrow">Centro de ayuda</div>
-          <h2 id="documentation-title">Documentación de Neostellar</h2>
-        </div>
-        <p>Guías claras para instalar el cliente, jugar online y crear mods sin poner en riesgo el equipo.</p>
-      </div>
+    <section id="changes" class="section" aria-labelledby="changes-title">
+      <div class="section-head"><div><div class="eyebrow">Información de la versión</div><h2 id="changes-title">Qué cambió en 2.1.48</h2></div><p>Resumen corto de lo que contiene la actualización disponible para Windows.</p></div>
       <div class="feature-grid">
-        <article class="feature-card">
-          <div class="card-icon">🚀</div>
-          <h3>Primeros pasos</h3>
-          <p>Instalación de Windows y Linux, requisitos, arranque y solución de problemas frecuentes.</p>
-          <a href="docs.html#inicio">Leer la guía de instalación ↗</a>
-        </article>
-        <article class="feature-card">
-          <div class="card-icon">🧩</div>
-          <h3>Crear mods</h3>
-          <p>API 2 tipo cargador Java, manifest, dependencias, ciclo de vida, registros con namespace, límites de seguridad y canal de red propio.</p>
-          <a href="docs.html#mods">Ver documentación de mods ↗</a>
-        </article>
-        <article class="feature-card">
-          <div class="card-icon">🌐</div>
-          <h3>Multijugador y actualizaciones</h3>
-          <p>Versión compatible, modo global, verificación de archivos y estado del servidor.</p>
-          <a href="docs.html#online">Consultar la guía online ↗</a>
-        </article>
-      </div>
-    </section>
-
-    <section id="whats-new" class="section" aria-labelledby="new-title">
-      <div class="section-heading">
-        <div>
-          <div class="eyebrow">Registro de misión</div>
-          <h2 id="new-title">Qué hay de nuevo</h2>
-        </div>
-        <p>Los cambios principales de la actualización que conecta cliente, servidor y runtime de mods.</p>
-      </div>
-      <div class="feature-grid">
-        <article class="feature-card">
-          <div class="card-icon">🌌</div>
-          <h3>Modo global</h3>
-          <p>Entra directamente al mundo compartido, sin crear ni mostrar una sala intermedia.</p>
-        </article>
-        <article class="feature-card">
-          <div class="card-icon">🛰️</div>
-          <h3>Cliente y servidor claros</h3>
-          <p>Windows llega en 2.1.48; Linux y el servidor conservan 2.1.47 hasta su próxima actualización compatible.</p>
-        </article>
-        <article class="feature-card">
-          <div class="card-icon">☕</div>
-          <h3>Runtime Java/JAR</h3>
-          <p>Mods exclusivamente Java/JAR con manifest, ciclo de vida, registros namespaced y límites de seguridad.</p>
-        </article>
+        <article class="card feature-card"><div class="feature-icon">☕</div><h3>Runtime Java/JAR</h3><p>Los mods se cargan como archivos JAR con manifest, clase de entrada, ciclo de vida y registros namespaced.</p></article>
+        <article class="card feature-card"><div class="feature-icon">🛡️</div><h3>Controles de seguridad</h3><p>Límites de comandos, tiempo de ejecución, entidades y procesos para evitar que un mod bloquee el cliente.</p></article>
+        <article class="card feature-card"><div class="feature-icon">✓</div><h3>Cliente verificado</h3><p>El ejecutable Windows fue compilado y comprobado con smoke test. La integridad se valida con SHA-256.</p></article>
       </div>
     </section>
 
     <section id="status" class="section" aria-labelledby="status-title">
-      <div class="section-heading">
-        <div>
-          <div class="eyebrow">Telemetría pública</div>
-          <h2 id="status-title">Antes de despegar</h2>
-        </div>
-        <p>Comprueba rápidamente la versión, el servidor y la integridad de los archivos.</p>
-      </div>
+      <div class="section-head"><div><div class="eyebrow">Comprobación rápida</div><h2 id="status-title">Estado de servicios</h2></div><p>Esta información se consulta en tiempo real cuando abres la página.</p></div>
       <div class="status-grid">
-        <article class="status-card">
-          <div class="status-line"><span id="server-dot" class="status-dot"></span><span id="server-label">Comprobando servidor…</span></div>
-          <h3>Multijugador</h3>
-          <p id="server-copy">Verificando la conexión con Neostellar.</p>
-          <a href="https://neostellar-server.onrender.com/health" target="_blank" rel="noopener">Abrir estado del servidor ↗</a>
-        </article>
-        <article class="status-card">
-          <div class="status-line"><span class="status-dot online"></span><span>Actualizador activo</span></div>
-          <h3>Actualizaciones</h3>
-          <p>El cliente valida versión, tamaño y SHA-256 antes de instalar.</p>
-          <a href="https://raw.githubusercontent.com/Tylerpro09/neostellar-releases/main/latest.json" target="_blank" rel="noopener">Ver manifiesto ↗</a>
-        </article>
-        <article class="status-card">
-          <div class="status-line"><span class="status-dot online"></span><span>Release verificado</span></div>
-          <h3>Integridad</h3>
-          <p>Windows y Linux descargan directamente desde el release oficial de GitHub.</p>
-          <a href="https://github.com/Tylerpro09/neostellar-releases/releases/tag/v2.1.48" target="_blank" rel="noopener">Ver release ↗</a>
-        </article>
+        <article class="card status-card"><div class="status-line"><span id="server-dot" class="dot"></span><span id="server-label">Comprobando servidor…</span></div><h3>Servidor multijugador</h3><p id="server-copy">Esperando respuesta de Neostellar Server.</p><a href="https://neostellar-server.onrender.com/health" target="_blank" rel="noopener">Abrir health ↗</a></article>
+        <article class="card status-card"><div class="status-line"><span class="dot online"></span><span>Manifest disponible</span></div><h3>Actualizaciones</h3><p id="manifest-copy">latest.json indica qué versión corresponde a cada plataforma.</p><a href="https://raw.githubusercontent.com/Tylerpro09/neostellar-releases/main/latest.json" target="_blank" rel="noopener">Abrir latest.json ↗</a></article>
+        <article class="card status-card"><div class="status-line"><span class="dot online"></span><span>Archivos oficiales</span></div><h3>Releases de GitHub</h3><p>Los instaladores se descargan desde el repositorio oficial de releases.</p><a id="release-link" href="https://github.com/Tylerpro09/neostellar-releases/releases/tag/v2.1.48" target="_blank" rel="noopener">Ver v2.1.48 ↗</a></article>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="faq-title">
-      <div class="section-heading">
-        <div>
-          <div class="eyebrow">Ayuda rápida</div>
-          <h2 id="faq-title">Preguntas frecuentes</h2>
-        </div>
-      </div>
+    <section id="faq" class="section" aria-labelledby="faq-title">
+      <div class="section-head"><div><div class="eyebrow">Ayuda</div><h2 id="faq-title">Preguntas frecuentes</h2></div></div>
       <div class="faq-list">
-        <details class="faq">
-          <summary>¿Qué versión debo descargar?</summary>
-          <p>Usa Windows o Linux según tu ordenador. La detección automática resalta la opción adecuada. Android ya no tiene soporte oficial.</p>
-        </details>
-        <details class="faq">
-          <summary>¿Por qué el multijugador puede pedirme actualizar?</summary>
-          <p>El servidor solo acepta clientes compatibles. Revisa la versión indicada en el estado del servidor antes de entrar a una partida.</p>
-        </details>
-        <details class="faq">
-          <summary>¿Dónde consulto el código y las verificaciones?</summary>
-          <p>Los archivos, SHA-256 y notas completas están disponibles en el release oficial de GitHub.</p>
-        </details>
+        <details class="card faq"><summary>¿Qué archivo descargo en Windows?</summary><p>Descarga el instalador <code>Neostellar-Setup-2.1.48-x64.exe</code>. Después puedes verificar el SHA-256 desde la tarjeta de Windows.</p></details>
+        <details class="card faq"><summary>¿Qué versión usa Linux?</summary><p>Linux continúa en la versión 2.1.47. No uses el instalador EXE de Windows.</p></details>
+        <details class="card faq"><summary>¿Por qué Android no tiene descarga?</summary><p>El soporte Android terminó por problemas de compatibilidad, mantenimiento y estabilidad entre dispositivos. No se distribuyen APK oficiales.</p></details>
+        <details class="card faq"><summary>¿Cómo creo un mod?</summary><p>Consulta la <a href="docs.html#mods">guía de mods Java/JAR</a>. El mod debe ser un JAR con <code>manifest.json</code> y una clase Java de entrada.</p></details>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap footer-row">
-      <span>© 2026 Neostellar · Animix Software</span>
-      <span><a href="docs.html">Documentación</a> · <a href="https://github.com/Tylerpro09/neostellar-releases/releases/tag/v2.1.48">Notas v2.1.48</a> · <a href="https://github.com/Tylerpro09/neostellar-releases">Repositorio</a></span>
-    </div>
-  </footer>
+  <footer><div class="wrap footer-row"><span>© 2026 Neostellar · Animix Software</span><span><a href="docs.html">Documentación</a> · <a href="https://discord.gg/SeQTdaxWmX">Discord</a> · <a href="https://github.com/Tylerpro09/neostellar-code">Código fuente</a></span></div></footer>
 
   <script>
     (() => {
       const MANIFEST_URL = "https://raw.githubusercontent.com/Tylerpro09/neostellar-releases/main/latest.json";
-      let liveVersion = "2.1.48";
-
       const fallback = {
-        windows: {
-          href: "https://github.com/Tylerpro09/neostellar-releases/releases/download/v2.1.48/Neostellar-Setup-2.1.48-x64.exe",
-          version: "2.1.48",
-          sha256: "452341BB07D6221860587F0892C3E8E0BB1EB8315EA7BC6C00645C7D7FC76EB5"
-        },
-        linux: {
-          href: "https://github.com/Tylerpro09/neostellar-releases/releases/download/v2.1.47/Neostellar-linux-x86_64-2.1.47.tar.gz",
-          version: "2.1.47",
-          sha256: "1E60B487828A907A3BCC3B484627FFD126B29CF3A8C0DF7761C6C6A36D437842"
-        },
+        version: "2.1.48",
+        windows: {version:"2.1.48", url:"https://github.com/Tylerpro09/neostellar-releases/releases/download/v2.1.48/Neostellar-Setup-2.1.48-x64.exe", sha256:"452341BB07D6221860587F0892C3E8E0BB1EB8315EA7BC6C00645C7D7FC76EB5"},
+        linux: {version:"2.1.47", url:"https://github.com/Tylerpro09/neostellar-releases/releases/download/v2.1.47/Neostellar-linux-x86_64-2.1.47.tar.gz", sha256:"69040F17002230417D2C1FC5934EDEAA8781F75378C8AE80E26E412627653E23"}
       };
-      let activeDownloads = { ...fallback };
-
-      const primary = document.getElementById("primary-download");
-      const banner = document.getElementById("device-banner");
-      const cards = document.querySelectorAll(".platform-card");
-      const releaseEyebrow = document.getElementById("release-eyebrow");
-      const releaseLink = document.getElementById("release-link");
-      const releaseBadge = document.getElementById("release-badge");
-      const androidSupportButton = document.getElementById("android-support-button");
-
-      const versionFromUrl = url => {
-        const match = String(url || "").match(/v(\d+\.\d+\.\d+)/);
-        return match ? match[1] : "";
+      const $ = id => document.getElementById(id);
+      const versionFromUrl = url => (String(url || "").match(/v(d+.d+.d+)/) || [,""])[1];
+      const setPlatform = (name, info) => {
+        if (!info || !info.url) return;
+        const card = document.querySelector('[data-platform="' + name + '"]');
+        if (!card) return;
+        const version = versionFromUrl(info.url) || info.version || fallback.version;
+        const link = card.querySelector("[data-download]");
+        if (link) link.href = info.url;
+        const label = card.querySelector("[data-version]");
+        if (label) label.textContent = "v" + version + (name === "windows" ? " · recomendado" : " · estable");
+        const sha = card.querySelector("[data-sha]");
+        if (sha && info.sha256) sha.textContent = String(info.sha256).toUpperCase();
       };
-
-      const applyDevice = () => {
-        const ua = navigator.userAgent.toLowerCase();
-        let platform = null;
-        if (ua.includes("android")) platform = "android";
-        else if (ua.includes("windows")) platform = "windows";
-        else if (ua.includes("linux")) platform = "linux";
-        if (platform === "android") {
-          primary.textContent = "Android · fin de soporte";
-          primary.href = "#android-support-button";
-          banner.textContent = "Android detectado · soporte finalizado";
-          cards.forEach(card => card.classList.toggle("recommended", false));
-          return;
-        }
-        if (platform && activeDownloads[platform]) {
-          primary.textContent = platform === "windows"
-            ? "Descargar Neostellar para Windows"
-            : "Descargar Neostellar para Linux";
-          primary.href = activeDownloads[platform].href;
-          banner.textContent = platform === "windows"
-            ? "Windows detectado · instalador recomendado"
-            : "Linux detectado · paquete x86_64 recomendado";
-          cards.forEach(card => card.classList.toggle("recommended", card.dataset.platform === platform));
-        } else {
-          primary.textContent = "Elegir descarga";
-          primary.href = "#downloads";
-          banner.textContent = "Dispositivo no identificado · elige una plataforma";
-        }
-      };
-
-      const showAndroidSupportAlert = event => {
-        if (event) event.preventDefault();
-        window.alert("Android ya no tiene soporte oficial por complicaciones de compatibilidad, mantenimiento y estabilidad entre dispositivos. No se distribuyen APK ni actualizaciones oficiales.");
-      };
-      androidSupportButton.addEventListener("click", showAndroidSupportAlert);
-      primary.addEventListener("click", event => {
-        if (navigator.userAgent.toLowerCase().includes("android")) showAndroidSupportAlert(event);
-      });
-
       const applyManifest = manifest => {
-        const version = String(manifest.version || "").trim();
-        if (!/^\d+\.\d+\.\d+$/.test(version) || !manifest.platforms) throw new Error("manifest_invalid");
-        liveVersion = version;
-        const tag = "v" + version;
-        releaseEyebrow.textContent = "Centro de descargas · versión " + version;
-        releaseLink.href = "https://github.com/Tylerpro09/neostellar-releases/releases/tag/" + tag;
-        releaseLink.textContent = "Ver cambios de " + tag;
-        releaseBadge.textContent = tag + (manifest.channel === "stable" ? " estable" : " " + (manifest.channel || "disponible"));
-        cards.forEach(card => {
-          const platform = card.dataset.platform;
-          if (platform === "android") return;
-          const info = manifest.platforms[platform];
-          if (!info || !info.url) return;
-          const actualVersion = versionFromUrl(info.url) || version;
-          activeDownloads[platform] = { href: info.url, version: actualVersion, sha256: info.sha256 || "" };
-          const link = card.querySelector("[data-download-link]");
-          const versionLabel = card.querySelector("[data-platform-version]");
-          const checksum = card.querySelector("[data-checksum]");
-          link.href = info.url;
-          versionLabel.textContent = "v" + actualVersion + (info.updates_disabled ? " · versión móvil estable" : platform === "windows" ? " · recomendada" : " · actualizado");
-          checksum.textContent = info.sha256 ? String(info.sha256).toUpperCase() : "No disponible";
-        });
-        applyDevice();
+        if (!manifest || !manifest.platforms) throw new Error("manifest_invalid");
+        const version = String(manifest.version || fallback.version);
+        $("release-eyebrow").textContent = "Versión disponible · Windows " + version;
+        $("release-badge").textContent = "Windows " + version;
+        $("release-link").href = "https://github.com/Tylerpro09/neostellar-releases/releases/tag/v" + version;
+        $("release-link").textContent = "Ver v" + version + " ↗";
+        setPlatform("windows", manifest.platforms.windows);
+        setPlatform("linux", manifest.platforms.linux);
+        $("manifest-copy").textContent = "latest.json está sincronizado con la versión " + version + ".";
+        $("primary-download").href = "#windows";
+        return version;
       };
-
-      applyDevice();
-
-      fetch(MANIFEST_URL + "?cb=" + Date.now(), { cache: "no-store" })
-        .then(response => {
-          if (!response.ok) throw new Error("manifest_http_" + response.status);
-          return response.json();
-        })
+      applyManifest(fallback);
+      fetch(MANIFEST_URL + "?cb=" + Date.now(), {cache:"no-store"})
+        .then(response => { if (!response.ok) throw new Error("manifest_http"); return response.json(); })
         .then(applyManifest)
-        .catch(() => {
-          releaseBadge.textContent = "v" + liveVersion + " · copia local";
-        });
-
-      const dot = document.getElementById("server-dot");
-      const label = document.getElementById("server-label");
-      const copy = document.getElementById("server-copy");
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 5000);
-      fetch("https://neostellar-server.onrender.com/health", { cache: "no-store", signal: controller.signal })
-        .then(response => {
-          if (!response.ok) throw new Error("offline");
-          dot.classList.add("online");
-          label.textContent = "Servidor online";
-          copy.textContent = "El servicio responde correctamente y acepta la versión " + liveVersion + ".";
-        })
-        .catch(() => {
-          dot.classList.add("offline");
-          label.textContent = "Estado no disponible";
-          copy.textContent = "No se pudo comprobar ahora; consulta el estado del servidor.";
-        })
+        .catch(() => { $("manifest-copy").textContent = "No se pudo consultar el manifest; se muestran los datos de respaldo."; });
+      const android = $("android-support");
+      android.addEventListener("click", () => window.alert("Android ya no tiene soporte oficial por problemas de compatibilidad, mantenimiento y estabilidad. No se distribuyen APK ni actualizaciones oficiales."));
+      const dot = $("server-dot"), label = $("server-label"), copy = $("server-copy"), summary = $("multiplayer-summary");
+      const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), 6000);
+      fetch("https://neostellar-server.onrender.com/health", {cache:"no-store", signal:controller.signal})
+        .then(response => { if (!response.ok) throw new Error("server_offline"); return response.json().catch(() => ({})); })
+        .then(data => { dot.classList.add("online"); label.textContent = "Servidor en línea"; copy.textContent = "El endpoint de salud respondió correctamente."; summary.textContent = data.version ? "v" + data.version : "En línea"; })
+        .catch(() => { dot.classList.add("offline"); label.textContent = "Estado no disponible"; copy.textContent = "No se pudo comprobar el servidor ahora."; summary.textContent = "No comprobado"; })
         .finally(() => clearTimeout(timeout));
     })();
   </script>
