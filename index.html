@@ -36,6 +36,36 @@
     @media(max-width:900px){.ship-scene{right:-8%;opacity:.55}.download-grid,.feature-grid,.status-grid{grid-template-columns:1fr 1fr}.footer-main{grid-template-columns:1fr 1fr}}
     @media(max-width:620px){.wrap{width:min(100% - 30px,1180px)}.utility .wrap{min-height:40px}.nav{min-height:64px}.nav-links a:not(.nav-cta){display:none}.hero{min-height:620px}.hero-content{min-height:620px;padding:52px 0}.ship-scene{right:-28%;bottom:9%;transform:scale(.75);opacity:.38}.hero h1{font-size:clamp(3rem,15vw,5rem)}.ribbon .wrap{align-items:flex-start;flex-direction:column;padding:13px 0}.download-grid,.feature-grid,.status-grid{grid-template-columns:1fr}.section{padding-top:58px}.section-head{align-items:flex-start;flex-direction:column}.footer-main{grid-template-columns:1fr;gap:23px;padding:38px 0 28px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important;transform:none!important}}
+  
+    :root{color-scheme:light;--paper:#eef2f7;--ink:#101a2b;--ink-2:#13243a;--green-dark:#075b68;--green:#76dbe5;--cyan:#86eaff;--lime:#b6f3ff;--orange:#c87935;--line:#cbd6e2}
+    body{min-width:0}
+    a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #087d92;outline-offset:4px}
+    header a:focus-visible,.hero a:focus-visible,footer a:focus-visible{outline-color:#86eaff}
+    .wrap{width:min(1180px,calc(100% - clamp(24px,6vw,72px)))}
+    .nav-links,.footer-row,.ribbon .wrap{flex-wrap:wrap}
+    .nav-links a{min-height:44px;display:inline-flex;align-items:center}
+    .hero,.hero-content{min-height:clamp(440px,64vh,680px)}
+    .hero h1,h1{overflow-wrap:anywhere}
+    .feature-card:nth-child(n){background:#142943;border:1px solid #284263}
+    .download-card,.status-card,.card{min-width:0;border-color:#cbd6e2}
+    .download-link{padding:8px 12px;text-align:center}
+    .download-link.disabled{color:#39485b}
+    #windows,#linux,#android{scroll-margin-top:145px}
+    pre{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+    code{overflow-wrap:anywhere}
+    @media(max-width:700px){
+      header{position:relative}
+      .nav{flex-wrap:wrap;justify-content:flex-start;gap:4px 18px;padding:12px 0}
+      .nav-links a:not(.nav-cta){display:inline-flex}
+      .nav-links a{padding:7px 9px}
+      .hero h1{font-size:clamp(2.35rem,10vw,4.75rem)}
+      .hero-copy{position:relative;z-index:1}
+      .ship-scene{opacity:.2}
+      .grid,.download-grid,.feature-grid,.status-grid{grid-template-columns:minmax(0,1fr)}
+      .download-card{min-height:0}
+      .download-link{margin-top:8px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
 <body>
@@ -43,7 +73,7 @@
   <div class="utility"><div class="wrap"><span>Neostellar · Animix Software</span><a href="https://discord.gg/SeQTdaxWmX" rel="noopener">Comunidad en Discord ↗</a></div></div>
   <header><div class="wrap nav">
     <a class="brand" href="./" aria-label="Neostellar, inicio"><span class="brand-mark">N</span><span>NEOSTELLAR</span></a>
-    <nav class="nav-links" aria-label="Navegación principal"><a href="#downloads">Descargas</a><a href="#changes">Novedades</a><a href="docs.html">Guías</a><a href="#status">Estado</a><a class="nav-cta" href="#downloads">Jugar ahora</a></nav>
+    <nav class="nav-links" aria-label="Navegación principal"><a href="#downloads">Descargas</a><a href="#changes">Novedades</a><a href="docs.html">Guías</a><a href="#status">Estado</a><a class="nav-cta" href="#downloads">Descargar</a></nav>
   </div></header>
 
   <section class="hero" aria-labelledby="hero-title">
@@ -52,7 +82,7 @@
       <h1 id="hero-title">Operaciones en<span>espacio profundo.</span></h1>
       <p class="hero-lead">Un shooter espacial 2D de exploración, combate y multijugador. Descarga el cliente oficial, revisa las novedades y prepara tu próxima misión.</p>
       <div class="hero-actions"><a id="primary-download" class="button button-primary" href="#downloads">Descargar Neostellar</a><a class="button button-ghost" href="docs.html">Ver cómo funciona</a></div>
-      <div class="hero-meta" aria-label="Estado de plataformas"><span id="release-badge">Windows 2.1.48</span><span>Linux 2.1.47</span><span>Android sin soporte</span></div>
+      <div class="hero-meta" aria-label="Estado de plataformas"><span id="release-badge">Windows 2.1.48</span><span id="linux-badge">Linux 2.1.47</span><span>Android sin soporte</span></div>
     </div></div>
     <div class="ship-scene" aria-hidden="true"><div class="planet"></div><div class="ring"></div><div class="ship"></div></div>
   </section>
@@ -64,7 +94,7 @@
       <div class="section-head"><div><div class="section-kicker">Descargas oficiales</div><h2 id="downloads-title">Elige tu plataforma</h2></div><p>Usa el archivo correspondiente a tu sistema. La página muestra el enlace, la versión y el SHA-256 de cada paquete.</p></div>
       <div class="download-grid">
         <article id="windows" class="download-card recommended" data-platform="windows">
-          <div class="download-top"><span class="platform-icon">▣</span><span class="state">Recomendado</span></div><h3>Windows 10 / 11</h3><p>Cliente principal para equipos de 64 bits. Incluye el runtime de mods Java/JAR.</p><span class="version" data-version>v2.1.48 · x64</span><a data-download class="download-link" href="https://github.com/Tylerpro09/neostellar-releases/releases/download/v2.1.48/Neostellar-Setup-2.1.48-x64.exe">Descargar instalador ↗</a><details class="checksum"><summary>Ver SHA-256</summary><code data-sha>452341BB07D6221860587F0892C3E8E0BB1EB8315EA7BC6C00645C7D7FC76EB5</code></details>
+          <div class="download-top"><span class="platform-icon">▣</span><span class="state">Recomendado</span></div><h3>Windows 10 / 11</h3><p>Cliente principal para equipos de 64 bits. Incluye el runtime de mods Java/JAR.</p><span class="version" data-version>v2.1.48 · x64</span><a data-download class="download-link" href="https://github.com/Tylerpro09/neostellar-releases/releases/download/v2.1.48/Neostellar-Setup-2.1.48-x64.exe">Descargar ejecutable .EXE ↗</a><details class="checksum"><summary>Ver SHA-256</summary><code data-sha>452341BB07D6221860587F0892C3E8E0BB1EB8315EA7BC6C00645C7D7FC76EB5</code></details>
         </article>
         <article id="linux" class="download-card" data-platform="linux">
           <div class="download-top"><span class="platform-icon">◈</span><span class="state">Disponible</span></div><h3>Linux x86_64</h3><p>Paquete comprimido con instrucciones incluidas para sistemas Linux de 64 bits.</p><span class="version" data-version>v2.1.47 · estable</span><a data-download class="download-link" href="https://github.com/Tylerpro09/neostellar-releases/releases/download/v2.1.47/Neostellar-linux-x86_64-2.1.47.tar.gz">Descargar paquete ↗</a><details class="checksum"><summary>Ver SHA-256</summary><code data-sha>69040F17002230417D2C1FC5934EDEAA8781F75378C8AE80E26E412627653E23</code></details>
@@ -83,10 +113,10 @@
 
     <section id="status" class="wrap section" aria-labelledby="status-title">
       <div class="section-head"><div><div class="section-kicker">Información en vivo</div><h2 id="status-title">Antes de entrar</h2></div><p>Comprueba si el servidor responde y consulta el manifest que usa el actualizador.</p></div>
-      <div class="status-grid"><article class="status-card"><div class="status-line"><span id="server-dot" class="dot"></span><span id="server-label">Comprobando…</span></div><h3>Servidor multijugador</h3><p id="server-copy">Esperando respuesta del servidor.</p><a href="https://neostellar-server.onrender.com/health" target="_blank" rel="noopener">Abrir estado ↗</a></article><article class="status-card"><div class="status-line"><span class="dot online"></span><span>Manifest sincronizado</span></div><h3>Actualizaciones</h3><p id="manifest-copy">Consultando latest.json.</p><a href="https://raw.githubusercontent.com/Tylerpro09/neostellar-releases/main/latest.json" target="_blank" rel="noopener">Ver manifest ↗</a></article><article class="status-card"><div class="status-line"><span class="dot online"></span><span>Fuente oficial</span></div><h3>Releases de GitHub</h3><p>Instaladores publicados directamente en el repositorio oficial.</p><a id="release-card-link" href="https://github.com/Tylerpro09/neostellar-releases/releases/tag/v2.1.48" target="_blank" rel="noopener">Ver release ↗</a></article></div>
+      <div class="status-grid"><article class="status-card"><div class="status-line"><span id="server-dot" class="dot"></span><span id="server-label" role="status">Comprobando…</span></div><h3>Servidor multijugador</h3><p id="server-copy">Esperando respuesta del servidor.</p><a href="https://neostellar-server.onrender.com/health" target="_blank" rel="noopener">Abrir estado ↗</a></article><article class="status-card"><div class="status-line"><span class="dot online"></span><span>Manifiesto de versiones</span></div><h3>Actualizaciones</h3><p id="manifest-copy" role="status">Consultando latest.json.</p><a href="https://raw.githubusercontent.com/Tylerpro09/neostellar-releases/main/latest.json" target="_blank" rel="noopener">Ver manifest ↗</a></article><article class="status-card"><div class="status-line"><span class="dot online"></span><span>Fuente oficial</span></div><h3>Releases de GitHub</h3><p>Archivos publicados directamente en el repositorio oficial.</p><a id="release-card-link" href="https://github.com/Tylerpro09/neostellar-releases/releases/tag/v2.1.48" target="_blank" rel="noopener">Ver release ↗</a></article></div>
     </section>
 
-    <section id="faq" class="wrap section" aria-labelledby="faq-title"><div class="section-head"><div><div class="section-kicker">Ayuda rápida</div><h2 id="faq-title">Preguntas frecuentes</h2></div></div><div class="faq-list"><details class="faq"><summary>¿Qué descargo en Windows?</summary><p>El instalador <code>Neostellar-Setup-2.1.48-x64.exe</code>. Comprueba el SHA-256 mostrado en la tarjeta antes de ejecutarlo.</p></details><details class="faq"><summary>¿Qué versión usa Linux?</summary><p>Linux sigue en 2.1.47. Descarga el paquete TAR.GZ y lee las instrucciones incluidas.</p></details><details class="faq"><summary>¿Android sigue disponible?</summary><p>No. Android ya no recibe soporte ni actualizaciones oficiales. El botón solo muestra la explicación.</p></details><details class="faq"><summary>¿Dónde aprendo a crear un mod?</summary><p>Entra en <a href="docs.html#mods">Guías → Mods Java/JAR</a>. Un mod válido es un archivo JAR con <code>manifest.json</code>.</p></details></div></section>
+    <section id="faq" class="wrap section" aria-labelledby="faq-title"><div class="section-head"><div><div class="section-kicker">Ayuda rápida</div><h2 id="faq-title">Preguntas frecuentes</h2></div></div><div class="faq-list"><details class="faq"><summary>¿Qué descargo en Windows?</summary><p>El ejecutable <code>Neostellar-Setup-2.1.48-x64.exe</code>. Comprueba el SHA-256 mostrado en la tarjeta antes de ejecutarlo.</p></details><details class="faq"><summary>¿Qué versión usa Linux?</summary><p>Linux sigue en 2.1.47. Descarga el paquete TAR.GZ y lee las instrucciones incluidas.</p></details><details class="faq"><summary>¿Android sigue disponible?</summary><p>No. Android ya no recibe soporte ni actualizaciones oficiales. El botón solo muestra la explicación.</p></details><details class="faq"><summary>¿Dónde aprendo a crear un mod?</summary><p>Entra en <a href="docs.html#mods">Guías → Mods Java/JAR</a>. Un mod válido es un archivo JAR con <code>manifest.json</code>.</p></details></div></section>
   </main>
 
   <footer><div class="wrap footer-main"><div><div class="footer-brand">NEOSTELLAR</div><p>Operaciones en espacio profundo.<br>Un proyecto de Animix Software.</p></div><div class="footer-col"><h3>Explorar</h3><a href="#downloads">Descargas</a><a href="#changes">Novedades</a><a href="docs.html">Documentación</a></div><div class="footer-col"><h3>Comunidad</h3><a href="https://discord.gg/SeQTdaxWmX">Discord</a><a href="https://github.com/Tylerpro09/neostellar-releases">GitHub Releases</a><a href="https://github.com/Tylerpro09/neostellar-code">Código fuente</a></div></div><div class="wrap footer-bottom">© 2026 Animix Software · <span id="footer-version">Neostellar</span></div></footer>
@@ -96,14 +126,22 @@
       const manifestUrl = "https://raw.githubusercontent.com/Tylerpro09/neostellar-releases/main/latest.json";
       const fallback = {version:"2.1.48",windows:{version:"2.1.48",url:"https://github.com/Tylerpro09/neostellar-releases/releases/download/v2.1.48/Neostellar-Setup-2.1.48-x64.exe",sha256:"452341BB07D6221860587F0892C3E8E0BB1EB8315EA7BC6C00645C7D7FC76EB5"},linux:{version:"2.1.47",url:"https://github.com/Tylerpro09/neostellar-releases/releases/download/v2.1.47/Neostellar-linux-x86_64-2.1.47.tar.gz",sha256:"69040F17002230417D2C1FC5934EDEAA8781F75378C8AE80E26E412627653E23"}};
       const byId = id => document.getElementById(id);
+      const device = navigator.userAgent.toLowerCase();
+      const platform = device.includes("android") ? "android" : device.includes("linux") ? "linux" : device.includes("windows") ? "windows" : "";
+      if (platform) {
+        byId("windows").classList.remove("recommended");
+        byId(platform).classList.add("recommended");
+        byId("primary-download").href = "#" + platform;
+        if (platform === "android") byId("primary-download").textContent = "Consultar soporte Android";
+      }
       const versionFromUrl = url => (String(url || "").match(/v(\d+\.\d+\.\d+)/) || [,""])[1];
-      const applyPlatform = (name, info) => { if (!info || !info.url) return; const card=document.querySelector('[data-platform="'+name+'"]'); if(!card)return; const v=versionFromUrl(info.url)||info.version; const link=card.querySelector("[data-download]"); const label=card.querySelector("[data-version]"); const sha=card.querySelector("[data-sha]"); if(link)link.href=info.url; if(label)label.textContent="v"+v+(name==="windows"?" · x64":" · estable"); if(sha&&info.sha256)sha.textContent=String(info.sha256).toUpperCase(); };
-      const applyManifest = manifest => { if(!manifest || !manifest.platforms) throw new Error("invalid_manifest"); const v=String(manifest.version||fallback.version); byId("release-eyebrow").textContent="Actualización disponible · Windows "+v; byId("release-badge").textContent="Windows "+v; byId("ribbon-title").textContent="Neostellar "+v+" ya está disponible."; const tag="v"+v; byId("release-link").href="https://github.com/Tylerpro09/neostellar-releases/releases/tag/"+tag; byId("release-card-link").href="https://github.com/Tylerpro09/neostellar-releases/releases/tag/"+tag; byId("release-link").textContent="Ver detalles ↗"; byId("release-card-link").textContent="Ver "+tag+" ↗"; byId("footer-version").textContent="Versión Windows "+v; applyPlatform("windows",manifest.platforms.windows); applyPlatform("linux",manifest.platforms.linux); byId("manifest-copy").textContent="latest.json está sincronizado con la versión "+v+"."; };
-      applyManifest(fallback);
+      const applyPlatform = (name, info) => { if (!info || !/^https:\/\/github\.com\/Tylerpro09\/neostellar-releases\/releases\/download\//.test(info.url || "") || !/^[a-f0-9]{64}$/i.test(info.sha256 || "")) return; const card=document.querySelector('[data-platform="'+name+'"]'); if(!card)return; const v=versionFromUrl(info.url)||info.version; const link=card.querySelector("[data-download]"); const label=card.querySelector("[data-version]"); const sha=card.querySelector("[data-sha]"); if(link)link.href=info.url; if(name==="linux") byId("linux-badge").textContent="Linux "+v; if(label)label.textContent="v"+v+(name==="windows"?" · x64":" · estable"); if(sha&&info.sha256)sha.textContent=String(info.sha256).toUpperCase(); };
+      const applyManifest = manifest => { if(!manifest || !manifest.platforms) throw new Error("invalid_manifest"); const v=String(manifest.version||fallback.version); if (!/^\d+\.\d+\.\d+$/.test(v)) throw new Error("invalid_version"); byId("release-eyebrow").textContent="Actualización disponible · Windows "+v; byId("release-badge").textContent="Windows "+v; byId("ribbon-title").textContent="Neostellar "+v+" ya está disponible."; const tag="v"+v; byId("release-link").href="https://github.com/Tylerpro09/neostellar-releases/releases/tag/"+tag; byId("release-card-link").href="https://github.com/Tylerpro09/neostellar-releases/releases/tag/"+tag; byId("release-link").textContent="Ver detalles ↗"; byId("release-card-link").textContent="Ver "+tag+" ↗"; byId("footer-version").textContent="Versión Windows "+v; applyPlatform("windows",manifest.platforms.windows); applyPlatform("linux",manifest.platforms.linux); byId("manifest-copy").textContent="latest.json está sincronizado con la versión "+v+"."; };
+      // Static download links are the fallback if the manifest is unavailable.
       fetch(manifestUrl+"?cb="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("manifest_http");return r.json();}).then(applyManifest).catch(()=>{byId("manifest-copy").textContent="No se pudo consultar el manifest; se muestran datos de respaldo.";});
       byId("android-support").addEventListener("click",()=>window.alert("Android ya no tiene soporte oficial por problemas de compatibilidad, mantenimiento y estabilidad. No se distribuyen APK ni actualizaciones oficiales."));
       const dot=byId("server-dot"),label=byId("server-label"),copy=byId("server-copy"); const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6000);
-      fetch("https://neostellar-server.onrender.com/health",{cache:"no-store",signal:controller.signal}).then(r=>{if(!r.ok)throw new Error("offline");return r.json().catch(()=>({}));}).then(data=>{dot.classList.add("online");label.textContent="Servidor en línea";copy.textContent="El endpoint de salud respondió correctamente.";}).catch(()=>{dot.classList.add("offline");label.textContent="Estado no disponible";copy.textContent="No se pudo comprobar el servidor ahora.";}).finally(()=>clearTimeout(timer));
+      fetch("https://neostellar-server.onrender.com/health",{cache:"no-store",signal:controller.signal}).then(r=>{if(!r.ok)throw new Error("offline");return r.json().catch(()=>({}));}).then(data=>{dot.classList.add("online");label.textContent="Servidor en línea";copy.textContent="El servidor respondió. Esto no confirma qué versiones admite.";}).catch(()=>{dot.classList.add("offline");label.textContent="Estado no disponible";copy.textContent="No se pudo comprobar el servidor ahora.";}).finally(()=>clearTimeout(timer));
     })();
   </script>
 </body>
